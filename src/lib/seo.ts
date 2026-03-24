@@ -4,20 +4,12 @@ import type { Metadata } from 'next'
 export function generateLocalBusinessSchema(config: SiteConfig) {
   return {
     '@context': 'https://schema.org',
-    '@type': config.seo.businessCategory,
+    '@type': ['Person', 'ProfessionalService'],
     name: config.business.name,
     description: config.business.tagline,
     telephone: config.business.phone,
     email: config.business.email,
-    url: '', // wird zur Laufzeit gesetzt
-    openingHours: config.business.openingHours,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: config.business.address.street,
-      addressLocality: config.business.address.city,
-      postalCode: config.business.address.zip,
-      addressCountry: config.business.address.country,
-    },
+    url: '',
   }
 }
 
@@ -25,8 +17,8 @@ export function generatePageMetadata(
   config: SiteConfig,
   pageName: string
 ): Metadata {
-  const title = `${config.business.name} | ${pageName} in ${config.business.address.city}`
-  const description = `${config.business.tagline} — ${config.seo.keywords.slice(0, 3).join(', ')}. Jetzt Kontakt aufnehmen!`
+  const title = `${config.business.name} | ${pageName}`
+  const description = `${config.business.tagline} — ${config.seo.keywords.slice(0, 3).join(', ')}.`
 
   return {
     title,

@@ -26,14 +26,35 @@ export interface SiteConfig {
     src: string
     alt: string
   }>
+  about: {
+    headline: string
+    subheadline: string
+    bio: string
+    profileImageSrc?: string
+    highlights: Array<{
+      label: string
+      icon: string
+    }>
+  }
+  portfolio: Array<{
+    title: string
+    description: string
+    liveUrl: string
+    thumbnailSrc?: string
+    tags: string[]
+    featured?: boolean
+  }>
+  social: {
+    whatsapp: string
+    whatsappMessage?: string
+    instagram?: string
+    linkedin?: string
+  }
   design: {
     primaryColor: string
     accentColor: string
     font: 'Inter' | 'Poppins' | 'Raleway'
     style: DesignStyle
-    // modern  = klare Linien, Weißraum, serifenlos, subtile Schatten
-    // classic = warme Töne, dezente Texturen, Rundungen, vertrauenswürdig
-    // bold    = starke Kontraste, große Typografie, auffällige CTAs
   }
   contact: {
     provider: ContactProvider
@@ -47,73 +68,125 @@ export interface SiteConfig {
     googleVerification?: string
   }
   legal: {
-    companyType: string           // "Einzelunternehmen" | "GmbH" | "UG" | "GbR" etc.
-    vatId?: string                // "DE123456789" (falls USt-ID vorhanden)
-    registrationNumber?: string   // Handelsregisternummer (falls vorhanden)
-    registrationCourt?: string    // "Amtsgericht München" (falls vorhanden)
-    responsiblePerson: string     // Name der verantwortlichen Person (§5 TMG)
-    privacyEmail: string          // E-Mail für Datenschutzanfragen
+    companyType: string
+    vatId?: string
+    registrationNumber?: string
+    registrationCourt?: string
+    responsiblePerson: string
+    privacyEmail: string
   }
 }
 
-// DEMO-KONFIGURATION — wird je Kundenprojekt vollständig ersetzt
 export const siteConfig: SiteConfig = {
   business: {
-    name: 'Mustermann Kfz-Aufbereitung',
-    tagline: 'Ihr Fahrzeug. Unser Handwerk.',
-    phone: '+49 89 123456',
-    email: 'info@mustermann-kfz.de',
+    name: 'Dein Name | Digital Studio',
+    tagline: 'Webseiten, die verkaufen. Marketing, das wirkt.',
+    phone: '+49 151 00000000',
+    email: 'hallo@deinname.de',
     address: {
       street: 'Musterstraße 1',
       city: 'München',
       zip: '80331',
       country: 'DE',
     },
-    googleMapsUrl: 'https://maps.google.com/?q=Musterstraße+1+München',
-    openingHours: ['Mo-Fr 08:00-18:00', 'Sa 09:00-14:00'],
+    googleMapsUrl: '',
+    openingHours: [],
   },
   services: [
     {
-      title: 'Innenreinigung',
-      description: 'Gründliche Reinigung des gesamten Fahrzeuginnenraums.',
-      icon: 'Armchair',
-      price: 'ab 79 €',
+      title: 'Web Design',
+      description: 'Individuelle, conversion-optimierte Websites — kein Template, sondern maßgeschneidertes Design, das Besucher zu Kunden macht.',
+      icon: 'Palette',
     },
     {
-      title: 'Außenreinigung',
-      description: 'Handwäsche, Politur und Lackpflege für strahlenden Glanz.',
-      icon: 'Sparkles',
-      price: 'ab 49 €',
+      title: 'Webseiten-Erstellung',
+      description: 'Von der Domain bis zum Launch: technisch saubere Umsetzung mit modernem Stack (Next.js, React) — schnell, sicher, skalierbar.',
+      icon: 'Code2',
     },
     {
-      title: 'Komplettaufbereitung',
-      description: 'Innen- und Außenreinigung inkl. Motorwäsche.',
-      icon: 'Car',
-      price: 'ab 149 €',
+      title: 'SEO',
+      description: 'Nachhaltige Sichtbarkeit bei Google durch technisches SEO, Content-Strategie und lokale Optimierung. Kein schwarzer Kanal — echte Ergebnisse.',
+      icon: 'TrendingUp',
+    },
+    {
+      title: 'Digitales Marketing',
+      description: 'Strategische Kampagnen auf den richtigen Kanälen — von Google Ads bis Social Media. Messbar, zielgerichtet, profitabel.',
+      icon: 'Megaphone',
+    },
+    {
+      title: 'UI / UX Design',
+      description: 'Nutzerführung, die sich intuitiv anfühlt. Prototypen und Wireframes, die Probleme lösen, bevor sie entstehen.',
+      icon: 'MousePointerClick',
     },
   ],
-  gallery: [
-    { src: '/images/before-after-1.jpg', alt: 'Vorher-Nachher Innenreinigung' },
-    { src: '/images/before-after-2.jpg', alt: 'Vorher-Nachher Politur' },
-    { src: '/images/work-1.jpg', alt: 'Fahrzeugaufbereitung München' },
+  gallery: [],
+  about: {
+    headline: 'Ich baue digitale Erlebnisse, die konvertieren.',
+    subheadline: 'Nicht generisch. Nicht billig. Einfach wirkungsvoll.',
+    bio: 'Ich bin Freelancer für Web Design, Entwicklung und digitales Marketing. Mein Fokus liegt auf Projekten, die nicht nur gut aussehen, sondern messbare Ergebnisse liefern — mehr Anfragen, mehr Kunden, mehr Umsatz. Kein Agentur-Overhead. Direkte Kommunikation. Ehrliche Beratung.',
+    profileImageSrc: undefined,
+    highlights: [
+      { label: '5+ Jahre Erfahrung', icon: 'Award' },
+      { label: 'Projekte in 8 Branchen', icon: 'LayoutGrid' },
+      { label: '100% Remote & Flexibel', icon: 'Globe' },
+      { label: 'Direkte Kommunikation', icon: 'MessageSquare' },
+    ],
+  },
+  portfolio: [
+    {
+      title: 'Projekt Eins',
+      description: 'Beschreibung des Projekts — was wurde gemacht, welches Problem wurde gelöst.',
+      liveUrl: 'https://example.com',
+      thumbnailSrc: undefined,
+      tags: ['Web Design', 'Next.js', 'SEO'],
+      featured: true,
+    },
+    {
+      title: 'Projekt Zwei',
+      description: 'Lokale Dienstleister-Website mit Fokus auf Lead-Generierung und lokalem SEO.',
+      liveUrl: 'https://example.com',
+      thumbnailSrc: undefined,
+      tags: ['Web Design', 'SEO'],
+    },
+    {
+      title: 'Projekt Drei',
+      description: 'E-Commerce-Relaunch mit verbesserter Conversion-Rate und mobilem Erlebnis.',
+      liveUrl: 'https://example.com',
+      thumbnailSrc: undefined,
+      tags: ['UI/UX', 'Shopify'],
+    },
   ],
+  social: {
+    whatsapp: '4915100000000',
+    whatsappMessage: 'Hallo, ich interessiere mich für eine Zusammenarbeit.',
+    instagram: undefined,
+    linkedin: undefined,
+  },
   design: {
-    primaryColor: '#1a56db',
-    accentColor: '#f97316',
-    font: 'Inter',
-    style: 'modern',
+    primaryColor: '#f5c518',
+    accentColor: '#e8b84b',
+    font: 'Raleway',
+    style: 'bold',
   },
   contact: {
-    provider: 'resend',
-    recipientEmail: 'info@mustermann-kfz.de',
+    provider: 'formspree',
+    recipientEmail: 'hallo@deinname.de',
   },
   seo: {
-    keywords: ['Autoaufbereitung München', 'Fahrzeugpflege Bayern', 'Kfz Aufbereitung'],
-    businessCategory: 'AutoBodyShop',
+    keywords: [
+      'Web Design Freelancer',
+      'Website erstellen lassen',
+      'SEO Freelancer Deutschland',
+      'Digitales Marketing Freelancer',
+      'UI UX Designer',
+      'Next.js Entwickler',
+      'Conversion Optimierung',
+    ],
+    businessCategory: 'ProfessionalService',
   },
   legal: {
     companyType: 'Einzelunternehmen',
-    responsiblePerson: 'Max Mustermann',
-    privacyEmail: 'datenschutz@mustermann-kfz.de',
+    responsiblePerson: 'Dein Name',
+    privacyEmail: 'datenschutz@deinname.de',
   },
 }

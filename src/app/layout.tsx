@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     : inter.variable
 
   return (
-    <html lang="de" className={fontVar}>
+    <html lang="de" className={`${fontVar} dark`}>
       <head>
         <script
           type="application/ld+json"

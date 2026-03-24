@@ -3,17 +3,21 @@ import { siteConfig } from '@/lib/config'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
+  const brandName = siteConfig.business.name.split('|')[0].trim()
+
   return (
-    <footer className="border-t bg-muted/50 py-8">
-      <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-        <p className="font-semibold text-foreground">{siteConfig.business.name}</p>
-        <p>{siteConfig.business.address.street}, {siteConfig.business.address.zip} {siteConfig.business.address.city}</p>
-        <p>Tel: <a href={`tel:${siteConfig.business.phone}`} className="hover:underline">{siteConfig.business.phone}</a></p>
-        <div className="mt-4 flex justify-center gap-4 text-xs">
-          <Link href="/impressum" className="hover:underline">Impressum</Link>
-          <Link href="/datenschutz" className="hover:underline">Datenschutz</Link>
+    <footer className="border-t border-border py-10">
+      <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+        <p className="font-black text-foreground">{brandName}</p>
+        <div className="flex gap-6">
+          <Link href="/impressum" className="hover:text-foreground transition-colors">
+            Impressum
+          </Link>
+          <Link href="/datenschutz" className="hover:text-foreground transition-colors">
+            Datenschutz
+          </Link>
         </div>
-        <p className="mt-4">© {currentYear} {siteConfig.business.name}. Alle Rechte vorbehalten.</p>
+        <p>© {currentYear} · Alle Rechte vorbehalten</p>
       </div>
     </footer>
   )

@@ -1,10 +1,11 @@
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { HeroSection } from '@/components/sections/HeroSection'
+import { AboutSection } from '@/components/sections/AboutSection'
 import { ServicesSection } from '@/components/sections/ServicesSection'
-import { GallerySection } from '@/components/sections/GallerySection'
-import { ContactSection } from '@/components/sections/ContactSection'
-import { MapSection } from '@/components/sections/MapSection'
+import { PortfolioSection } from '@/components/sections/PortfolioSection'
+import { ContactMinimalSection } from '@/components/sections/ContactMinimalSection'
+import { WhatsAppFab } from '@/components/ui/WhatsAppFab'
 
 export default function Home() {
   return (
@@ -12,12 +13,13 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
+        <AboutSection />
         <ServicesSection />
-        <GallerySection />
-        <ContactSection />
-        <MapSection />
+        <PortfolioSection />
+        <ContactMinimalSection />
       </main>
       <Footer />
+      <WhatsAppFab />
     </>
   )
 }
